@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nepali Bhawkaal</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #101820;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+header {
+  padding: 25px 10px;
+  background: #172b3a;
+}
+h1 { color: #ffb000; }
+.game {
+  margin: 20px auto;
+  width: 92%;
+  max-width: 600px;
+  height: 320px;
+  border: 3px solid #ffb000;
+  border-radius: 15px;
+  background: linear-gradient(#68b8dc 55%, #536c38 55%);
+  position: relative;
+  overflow: hidden;
+}
+.road {
+  position: absolute;
+  bottom: 0;
+  height: 45%;
+  width: 100%;
+  background: #444;
+}
+.car {
+  position: absolute;
+  bottom: 25px;
+  left: 42%;
+  font-size: 55px;
+}
+button {
+  padding: 15px 25px;
+  margin: 8px;
+  border: none;
+  border-radius: 10px;
+  background: #ffb000;
+  font-size: 18px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>NEPALI BHAWKAAL</h1>
+  <p>Welcome to Open World Game</p>
+</header>
+
+<div class="game">
+  <div class="road"></div>
+  <div class="car">🚗</div>
+</div>
+
+<h2>Explore Your City</h2>
+<p>Our 3D adventure is coming soon!</p>
+<button onclick="alert('Game starting soon!')">
+  START GAME
+</button>
+</body>
+</html>
