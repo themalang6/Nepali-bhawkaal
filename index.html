@@ -148,6 +148,36 @@ car.add(wheel);
 
 car.position.set(0,0,0);
 
+// Traffic cars
+const traffic = [];
+
+function makeTraffic(x,z,color){
+  const vehicle = new THREE.Group();
+
+  const base = new THREE.Mesh(
+    new THREE.BoxGeometry(1.8,0.8,3.5),
+    new THREE.MeshStandardMaterial({color})
+  );
+  base.position.y=0.65;
+  vehicle.add(base);
+
+  const glass = new THREE.Mesh(
+    new THREE.BoxGeometry(1.3,0.6,1.5),
+    new THREE.MeshStandardMaterial({color:0x223344})
+  );
+  glass.position.set(0,1.3,-0.2);
+  vehicle.add(glass);
+
+  vehicle.position.set(x,0,z);
+  scene.add(vehicle);
+  traffic.push(vehicle);
+}
+
+makeTraffic(-3,-35,0x2266ff);
+makeTraffic(3,-65,0xffcc00);
+makeTraffic(-2,-100,0xffffff);
+makeTraffic(3,-140,0x22aa55);
+
 // Camera
 camera.position.set(0,5,9);
 camera.lookAt(0,1,0);
@@ -187,6 +217,28 @@ car.position.x=Math.max(-5,Math.min(5,car.position.x));
 
 // Move forward
 car.position.z-=speed*.035;
+
+// Move traffic cars
+traffic.forEach(vehicle=>{
+  vehicle.position.z += 0.12;
+
+  if(vehicle.position.z > car.position.z+25){
+    vehicle.position.z = car.position.z-130;
+    vehicle.position.x = Math.random()>0.5 ? -3 : 3;
+  }
+
+  // Collision detection
+  const distance = Math.abs(
+    vehicle.position.z-car.position.z
+  );
+  const sideDistance = Math.abs(
+    vehicle.position.x-car.position.x
+  );
+
+  if(distance < 3 && sideDistance < 2){
+    speed = 0;
+  }
+});
 
 // Follow car
 camera.position.x+=(car.position.x-camera.position.x)*.08;
