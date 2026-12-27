@@ -179,6 +179,40 @@ bike.position.set(0,0,0);
 bike.visible=false;
 scene.add(bike);
 
+// PLAYER CHARACTER
+const player = new THREE.Group();
+
+const skin = new THREE.MeshStandardMaterial({color:0xd49a70});
+const shirt = new THREE.MeshStandardMaterial({color:0x1565c0});
+const pants = new THREE.MeshStandardMaterial({color:0x222222});
+
+function part(w,h,d,material,x,y,z){
+  const mesh = new THREE.Mesh(
+    new THREE.BoxGeometry(w,h,d),material
+  );
+  mesh.position.set(x,y,z);
+  player.add(mesh);
+  return mesh;
+}
+
+// Body and head
+part(0.8,1.1,0.4,shirt,0,1.5,0);
+part(0.55,0.55,0.55,skin,0,2.35,0);
+
+// Legs
+part(0.28,0.85,0.3,pants,-0.22,0.55,0);
+part(0.28,0.85,0.3,pants,0.22,0.55,0);
+
+// Arms
+part(0.23,0.9,0.25,shirt,-0.55,1.55,0);
+part(0.23,0.9,0.25,shirt,0.55,1.55,0);
+
+player.position.copy(car.position);
+player.visible=false;
+scene.add(player);
+
+let onFoot=false;
+
 let bikeMode=false;
 
 // Traffic cars
@@ -249,7 +283,28 @@ car.position.x+=steer*speed*.012;
 car.position.x=Math.max(-5,Math.min(5,car.position.x));
 
 // Move forward
-car.position.z-=speed*.035;
+if(!onFoot){
+  car.position.z-=speed*.035;
+};
+
+// Walking movement
+if(onFoot){
+  const walkSpeed=0.09;
+
+  if(gas) player.position.z-=walkSpeed;
+  if(brake) player.position.z+=walkSpeed;
+  if(left) player.position.x-=walkSpeed;
+  if(right) player.position.x+=walkSpeed;
+
+  player.position.x=Math.max(-7,Math.min(7,player.position.x));
+  player.position.y=0;
+
+  player.rotation.y=left ? 0.25 : right ? -0.25 : 0;
+
+  camera.position.x+=(player.position.x-camera.position.x)*0.08;
+  camera.position.z+=(player.position.z+8-camera.position.z)*0.08;
+  camera.lookAt(player.position.x,1.5,player.position.z-3);
+}
 
 // Move traffic cars
 traffic.forEach(vehicle=>{
@@ -283,15 +338,18 @@ car.rotation.y=-steer*.18;
 document.getElementById('speed').textContent=
 'Speed: '+Math.round(speed*5)+' km/h';
 
-if(bikeMode){
+if(onFoot){
+  player.visible=true;
+  car.visible=false;
+  bike.visible=false;
+}else if(bikeMode){
+  player.visible=false;
   bike.visible=true;
   car.visible=false;
   bike.position.copy(car.position);
-  bike.position.y=0;
-  bike.position.x=car.position.x;
-  bike.position.z=car.position.z;
   bike.rotation.y=car.rotation.y;
 }else{
+  player.visible=false;
   bike.visible=false;
   car.visible=true;
 }
@@ -301,6 +359,20 @@ renderer.render(scene,camera);
 window.toggleBike = function(){
   bikeMode = !bikeMode;
   speed = 0;
+};
+
+window.toggleFoot=function(){
+  if(!onFoot){
+    player.position.copy(car.position);
+    player.position.y=0;
+    onFoot=true;
+    speed=0;
+  }else{
+    onFoot=false;
+    bikeMode=false;
+    car.position.copy(player.position);
+    speed=0;
+  }
 };
 animate();
 
@@ -314,5 +386,11 @@ renderer.setSize(innerWidth,innerHeight);
 style="position:absolute;top:100px;right:15px">
 🏍️ BIKE
 </button>
+
+<button onclick="window.toggleFoot()"
+style="position:absolute;top:165px;right:15px;width:auto;padding:10px;font-size:15px">
+🚶 WALK
+</button>
+
 </body>
 </html>
