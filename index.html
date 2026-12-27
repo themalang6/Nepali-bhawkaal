@@ -226,7 +226,7 @@ for(const x of [-1,1]){
   }
 }
 
-police.position.set(0,0,15);
+police.position.set(0,0,3);
 
 // PLAYER CHARACTER
 const player = new THREE.Group();
@@ -407,7 +407,7 @@ if(onFoot){
 const target = onFoot ? player : car;
 
 const followX = target.position.x;
-const followZ = target.position.z + 9;
+const followZ = target.position.z + 3;
 
 police.position.x +=
   (followX - police.position.x) * 0.025;
