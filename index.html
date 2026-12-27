@@ -446,6 +446,37 @@ window.toggleFoot=function(){
     speed=0;
   }
 };
+// POLICE SIREN
+let sirenOn = false;
+let audioContext;
+let sirenOscillator;
+
+const sirenButton = document.createElement("button");
+sirenButton.innerText = "🚨 Siren ON/OFF";
+sirenButton.style.position = "fixed";
+sirenButton.style.top = "100px";
+sirenButton.style.right = "10px";
+sirenButton.style.zIndex = "9999";
+sirenButton.style.padding = "12px";
+document.body.appendChild(sirenButton);
+
+sirenButton.onclick = function() {
+  if (!sirenOn) {
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    sirenOscillator = audioContext.createOscillator();
+    sirenOscillator.type = "sawtooth";
+    sirenOscillator.frequency.value = 700;
+    sirenOscillator.connect(audioContext.destination);
+    sirenOscillator.start();
+    sirenOn = true;
+    sirenButton.innerText = "🔴 Siren OFF";
+  } else {
+    sirenOscillator.stop();
+    audioContext.close();
+    sirenOn = false;
+    sirenButton.innerText = "🚨 Siren ON";
+  }
+};
 animate();
 
 addEventListener('resize',()=>{
